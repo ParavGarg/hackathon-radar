@@ -1,0 +1,98 @@
+{
+  "_comment": "Where Hackathon Radar looks. This file lists sources only: it contains no event names, dates or links. Edit it to add or disable a source.",
+  "sources": [
+    {
+      "id": "devfolio",
+      "label": "Devfolio",
+      "kind": "platform",
+      "enabled": true,
+      "strategy": "agent_listing",
+      "url": "https://devfolio.co/hackathons",
+      "listing_hint": "Use the page's tabs or filters to show open / upcoming hackathons (not past ones). Scroll down to load more cards.",
+      "search_domains": ["devfolio.co"],
+      "stealth": false
+    },
+    {
+      "id": "unstop",
+      "label": "Unstop",
+      "kind": "platform",
+      "enabled": true,
+      "strategy": "agent_listing",
+      "url": "https://unstop.com/hackathons",
+      "listing_hint": "Use the filters to show only open / live hackathons (registrations open). Go through the result pages or scroll until no new cards appear.",
+      "search_domains": ["unstop.com"],
+      "stealth": true
+    },
+    {
+      "id": "luma",
+      "label": "Luma",
+      "kind": "platform",
+      "enabled": true,
+      "strategy": "agent_listing",
+      "url": "https://luma.com/discover",
+      "listing_hint": "Use the search or the Tech / AI categories to find upcoming hackathons and technical events. Prefer events in India (Bengaluru, Chennai, Hyderabad, Mumbai, Delhi, Pune) or online events. Scroll to load more.",
+      "search_domains": ["lu.ma", "luma.com"],
+      "stealth": false
+    },
+    {
+      "id": "devpost",
+      "label": "Devpost",
+      "kind": "community",
+      "enabled": true,
+      "strategy": "agent_listing",
+      "url": "https://devpost.com/hackathons",
+      "listing_hint": "Filter to 'Upcoming' and 'Open' hackathons, ideally 'Online' or located in India. Scroll to load more cards.",
+      "search_domains": ["devpost.com"],
+      "stealth": false
+    },
+    {
+      "id": "mlh",
+      "label": "Major League Hacking (MLH)",
+      "kind": "community",
+      "enabled": true,
+      "strategy": "agent_listing",
+      "url": "https://mlh.io",
+      "listing_hint": "Open the current season's events page (the list of upcoming MLH member events). Collect the upcoming events, not past ones.",
+      "search_domains": ["mlh.io"],
+      "stealth": false
+    },
+    {
+      "id": "gdg",
+      "label": "Google Developer Groups (GDG Community)",
+      "kind": "community",
+      "enabled": true,
+      "strategy": "agent_listing",
+      "url": "https://gdg.community.dev/events/",
+      "listing_hint": "Show upcoming events. Prefer chapters in India and online events. Collect hackathons, study jams, DevFests, workshops and other technical events.",
+      "search_domains": ["gdg.community.dev"],
+      "stealth": false
+    },
+    {
+      "id": "hack2skill",
+      "label": "Hack2skill",
+      "kind": "community",
+      "enabled": false,
+      "strategy": "agent_listing",
+      "url": "https://hack2skill.com",
+      "listing_hint": "Find the list of ongoing / upcoming hackathons and open it. Collect only events whose registration is open or upcoming.",
+      "search_domains": ["hack2skill.com"],
+      "stealth": false
+    },
+    {
+      "id": "college_web",
+      "label": "College & community websites (open web)",
+      "kind": "college",
+      "enabled": true,
+      "strategy": "search_discovery",
+      "queries": [
+        "{interest} hackathon {month_year} registration college India",
+        "inter college hackathon {month_year} registration open",
+        "techfest hackathon {year} IIT NIT IIIT registration",
+        "national level hackathon {month_year} students register"
+      ],
+      "exclude_domains": ["devfolio.co", "unstop.com", "lu.ma", "luma.com", "devpost.com", "mlh.io", "gdg.community.dev", "linkedin.com", "instagram.com", "facebook.com", "x.com", "twitter.com", "youtube.com"],
+      "max_pages": 12,
+      "stealth": false
+    }
+  ]
+}

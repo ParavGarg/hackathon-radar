@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hackathon Radar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">📡</span>
+      <div>
+        <h1>Hackathon Radar</h1>
+        <p>Upcoming hackathons and tech events a VIT student can actually join: found, verified and ranked live with TinyFish.</p>
+      </div>
+    </div>
+    <div id="keyStatus" class="key-status"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel form-panel">
+      <form id="scanForm" autocomplete="off">
+        <h2>1 · What are you looking for?</h2>
+        <label class="field">Time window
+          <div class="inline"><input type="range" id="windowDays" min="7" max="120" step="1" value="60"><output id="windowOut">60 days</output></div>
+        </label>
+        <div class="field">Interests <span class="hint">(pick at least one)</span>
+          <div id="interests" class="chips"></div>
+        </div>
+        <div class="row2">
+          <label class="field">Mode
+            <select id="mode">
+              <option value="any">Any</option>
+              <option value="online">Online</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="on-site">On-site</option>
+            </select>
+          </label>
+          <label class="field">Preferred region / city
+            <input id="region" placeholder="e.g. Chennai" maxlength="100">
+          </label>
+        </div>
+
+        <h2>2 · Your profile</h2>
+        <label class="field">Institution
+          <input id="institution" value="Vellore Institute of Technology, Vellore" maxlength="200" required>
+        </label>
+        <div class="row3">
+          <label class="field">Year
+            <select id="year"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+          </label>
+          <label class="field">Degree
+            <select id="degree"><option value="ug">UG</option><option value="pg">PG</option><option value="phd">PhD</option></select>
+          </label>
+          <label class="field">Team size
+            <input id="team" type="number" min="1" max="10" value="1">
+          </label>
+        </div>
+        <label class="field">Women-only events apply to me?
+          <select id="women">
+            <option value="">Prefer not to say (they show as "unclear")</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+
+        <h2>3 · Sources</h2>
+        <div id="sources" class="sources"></div>
+
+        <button type="submit" id="scanBtn" class="primary">Scan the live web</button>
+        <button type="button" id="rescoreBtn" class="secondary" disabled title="Re-apply interests and profile to the events already found. Uses no TinyFish credits.">Re-rank with new profile (no new calls)</button>
+        <p class="fine">Hackathon Radar only reads public pages. It never logs in, registers you or submits forms. Your profile stays in this session.</p>
+      </form>
+    </aside>
+
+    <section class="content">
+      <div id="progress" class="panel hidden">
+        <div class="progress-head"><h2>Live progress</h2><span id="elapsed" class="muted"></span></div>
+        <div id="sourceRows" class="source-rows"></div>
+        <ul id="log" class="log"></ul>
+        <div id="partial" class="partial hidden"><h3>Found so far</h3><ul id="partialList"></ul></div>
+      </div>
+
+      <div id="summary" class="panel hidden">
+        <div class="stats" id="stats"></div>
+        <p id="explanation" class="muted"></p>
+      </div>
+
+      <div id="toolbar" class="panel toolbar hidden">
+        <input id="q" type="search" placeholder="Filter by name, organiser, theme…">
+        <select id="fElig">
+          <option value="">Any eligibility</option>
+          <option value="eligible">Eligible</option>
+          <option value="likely_eligible">Likely eligible</option>
+          <option value="unclear">Unclear</option>
+          <option value="not_eligible">Not eligible</option>
+          <option value="hide_not">Hide not eligible</option>
+        </select>
+        <select id="fStatus">
+          <option value="">Any status</option>
+          <option value="open">Open (verified)</option>
+          <option value="unverified">Unverified</option>
+        </select>
+        <select id="fMode">
+          <option value="">Any mode</option>
+          <option value="online">Online</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="on-site">On-site</option>
+          <option value="not stated">Not stated</option>
+        </select>
+        <select id="fType">
+          <option value="">Any type</option>
+          <option value="hackathon">Hackathon</option>
+          <option value="competition">Competition</option>
+          <option value="workshop">Workshop</option>
+          <option value="conference">Conference</option>
+          <option value="other">Other</option>
+        </select>
+        <div class="seg">
+          <button type="button" data-view="list" class="on">List</button>
+          <button type="button" data-view="calendar">Calendar</button>
+        </div>
+        <div class="exports">
+          <a id="xCsv" class="btn">CSV</a>
+          <a id="xJson" class="btn">JSON</a>
+          <a id="xIcs" class="btn">Calendar .ics</a>
+          <button type="button" id="xDigest" class="btn">Copy digest</button>
+        </div>
+      </div>
+
+      <div id="results"></div>
+      <div id="calendar" class="panel hidden"></div>
+      <details id="excludedBox" class="panel hidden">
+        <summary id="excludedTitle">Closed, cancelled or outside the window</summary>
+        <div id="excluded"></div>
+      </details>
+
+      <div id="empty" class="panel empty">
+        <h2>How it works</h2>
+        <ol>
+          <li><b>Discover</b>: TinyFish agents open Devfolio, Unstop, Luma, Devpost, MLH and GDG, apply "upcoming" filters and scroll through the listings. TinySearch finds college and community event pages on the open web.</li>
+          <li><b>Read</b>: TinyFetch opens each event page to pull dates, deadline, eligibility, team size, fee and prizes.</li>
+          <li><b>Clean up</b>: dates become ISO dates in IST, and cross-listed events are merged, keeping every source link.</li>
+          <li><b>Check</b>: each registration link is re-opened at run time. Only events whose registration page is live and open are marked <span class="pill open">open</span>.</li>
+          <li><b>Rank</b>: by interest match, deadline urgency, prizes, effort and eligibility, with the reason shown for every event.</li>
+        </ol>
+        <p class="muted">A full scan takes a few minutes, because TinyFish agents work on real websites. Results stream in as each source finishes.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">Information is time-stamped and for guidance only. Always confirm on the official event page before registering. Built with <a href="https://tinyfish.ai" target="_blank" rel="noopener">TinyFish</a> at the TinyFish × GDG Build Day, VIT Vellore.</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

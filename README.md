@@ -189,7 +189,7 @@ The JSON export also contains the request, a per-source report (status, method, 
 **Requirements:** Python 3.11 or newer, and a TinyFish API key from [agent.tinyfish.ai/api-keys](https://agent.tinyfish.ai/api-keys).
 
 ```bash
-git clone https://github.com/<your-username>/hackathon-radar.git
+git clone https://github.com/<your-<ParavGarg>>/hackathon-radar.git
 ```
 
 ```bash
